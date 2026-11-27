@@ -32,6 +32,7 @@ build_arch() {
     --name "$APP" \
     --osx-bundle-identifier se.pdf-to-markdown.app \
     --target-arch "$arch" \
+    --icon "$PWD/icon/AppIcon.icns" \
     --collect-all pymupdf4llm --collect-all pymupdf \
     --distpath ".build/$arch/dist" --workpath ".build/$arch/work" \
     --specpath ".build/$arch" \

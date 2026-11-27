@@ -1,3 +1,5 @@
+<p align="center"><img src="icon/icon.png" width="160" alt="Ikon: PDF blir Markdown"></p>
+
 # PDF till Markdown
 
 Gör om PDF-filer till Markdown (`.md`) så att de blir lätta att läsa för AI-verktyg som Claude, ChatGPT och liknande – och för dig själv.
@@ -80,6 +82,7 @@ Kräver Python 3.13 från [python.org](https://www.python.org/downloads/macos/) 
 
 ```bash
 ./build.sh                 # bygger båda DMG-filerna i dist/
+python icon/make_icon.py   # ritar om appikonen (kräver Pillow)
 VERSION=1.1.0 ./build.sh   # med annat versionsnummer
 ```
 
