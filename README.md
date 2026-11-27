@@ -95,6 +95,10 @@ Intel-versionen använder PyMuPDF 1.28.2 eftersom nyare versioner saknar färdig
 - [PyMuPDF4LLM](https://github.com/pymupdf/pymupdf4llm) – PDF → Markdown
 - [PyInstaller](https://pyinstaller.org) – paketering till macOS-app
 
+## Sökord
+
+#pdf #markdown #pdf-to-markdown #pdf2md #pdf-converter #macos #mac-app #apple-silicon #intel #dmg #ai #llm #rag #claude #chatgpt #ocr #pymupdf #pymupdf4llm #python #svenska
+
 ## Licens
 
 © 2026 Christer Törnkvist.
