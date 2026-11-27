@@ -5,7 +5,9 @@ set -euo pipefail
 cd "$(dirname "$0")"
 
 APP="PDF till Markdown"
-VERSION="${VERSION:-1.0.0}"
+# Version och upphovsperson hämtas från pdf2md.py
+VERSION="${VERSION:-$(sed -n 's/^__version__ = "\(.*\)"/\1/p' pdf2md.py)}"
+COPYRIGHT="$(sed -n 's/^AUTHOR = "\(.*\)"/© 2026 \1/p' pdf2md.py)"
 PY=/Library/Frameworks/Python.framework/Versions/3.13/bin/python3.13
 
 # Under Rosetta kan xcrun-shimsen (lipo m.fl.) inte laddas, så vi pekar
@@ -33,14 +35,19 @@ build_arch() {
     --osx-bundle-identifier se.pdf-to-markdown.app \
     --target-arch "$arch" \
     --icon "$PWD/icon/AppIcon.icns" \
+    --add-data "$PWD/icon/icon.png:icon" \
     --collect-all pymupdf4llm --collect-all pymupdf \
     --distpath ".build/$arch/dist" --workpath ".build/$arch/work" \
     --specpath ".build/$arch" \
     pdf2md.py
 
-  # Version i Info.plist
+  # Version och copyright i Info.plist (syns i Finder → Visa info)
   local plist=".build/$arch/dist/$APP.app/Contents/Info.plist"
   /usr/libexec/PlistBuddy -c "Set :CFBundleShortVersionString $VERSION" "$plist"
+  /usr/libexec/PlistBuddy -c "Delete :NSHumanReadableCopyright" "$plist" 2>/dev/null || true
+  /usr/libexec/PlistBuddy -c "Add :NSHumanReadableCopyright string $COPYRIGHT" "$plist"
+  # Signera om (ad hoc) eftersom Info.plist ändrats
+  "$TOOLS/codesign" --force --deep --sign - ".build/$arch/dist/$APP.app"
 
   # DMG med appen + genväg till Program-mappen
   local stage=".build/$arch/dmg"

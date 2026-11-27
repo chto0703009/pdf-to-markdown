@@ -6,6 +6,8 @@ Gör om PDF-filer till Markdown (`.md`) så att de blir lätta att läsa för AI
 
 *Convert PDF files to clean, AI-friendly Markdown. Native macOS app for Apple Silicon and Intel.*
 
+Skapad av **Christer Törnkvist**.
+
 ## Ladda ner
 
 Hämta senaste versionen under [Releases](../../releases/latest):
@@ -94,5 +96,7 @@ Intel-versionen använder PyMuPDF 1.28.2 eftersom nyare versioner saknar färdig
 - [PyInstaller](https://pyinstaller.org) – paketering till macOS-app
 
 ## Licens
+
+© 2026 Christer Törnkvist.
 
 PyMuPDF är licensierat under **AGPL-3.0**, och därför är även detta projekt AGPL-3.0. Se [LICENSE](LICENSE).
