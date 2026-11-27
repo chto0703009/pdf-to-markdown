@@ -1,0 +1,11 @@
+.venv/
+.build/
+dist/
+build/
+__pycache__/
+*.pyc
+.DS_Store
+*.md.bak
+
+# Testfiler – checka inte in PDF:er eller konverterade dokument
+*.pdf
