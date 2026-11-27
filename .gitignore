@@ -7,5 +7,5 @@ __pycache__/
 .DS_Store
 *.md.bak
 
-# Testfiler – checka inte in PDF:er eller konverterade dokument
+# Test files – do not commit PDFs or converted documents
 *.pdf

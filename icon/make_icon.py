@@ -1,6 +1,6 @@
-"""Ritar appikonen: en röd PDF-sida som blir en vit Markdown-sida (M↓).
+"""Draws the app icon: a red PDF page turning into a white Markdown page (M↓).
 
-Kör:  python icon/make_icon.py   ->  icon/icon.png (1024x1024) och icon/AppIcon.icns
+Run:  python icon/make_icon.py   ->  icon/icon.png (1024x1024) and icon/AppIcon.icns
 """
 import shutil
 import subprocess
@@ -9,7 +9,7 @@ from pathlib import Path
 from PIL import Image, ImageDraw, ImageFilter, ImageFont
 
 HERE = Path(__file__).parent
-S = 2048  # ritar i dubbel storlek och skalar ner för mjuka kanter
+S = 2048  # draw at double size and scale down for smooth edges
 k = S / 1024
 
 
@@ -23,14 +23,14 @@ def font(size, bold=True):
 
 
 def page(w, h, fold, fill, outline=None):
-    """En dokumentsida med vikt hörn, ritad på egen bild."""
+    """A document page with a folded corner, drawn on its own image."""
     im = Image.new("RGBA", (px(w) + 1, px(h) + 1), (0, 0, 0, 0))
     d = ImageDraw.Draw(im)
     W, H, F, r = px(w), px(h), px(fold), px(28)
-    # Kropp: rundad rektangel minus det vikta hörnet
+    # Body: rounded rectangle minus the folded corner
     d.rounded_rectangle([0, 0, W, H], radius=r, fill=fill)
     d.polygon([(W - F, 0), (W, 0), (W, F)], fill=(0, 0, 0, 0))
-    # Vikta hörnet
+    # Folded corner
     d.polygon([(W - F, 0), (W - F, F - r // 2), (W - F + r // 2, F), (W, F)],
               fill=outline or (0, 0, 0, 60))
     return im
@@ -57,7 +57,7 @@ def place(canvas, im, x, y, angle=0):
 def main():
     canvas = Image.new("RGBA", (S, S), (0, 0, 0, 0))
 
-    # Bakgrund: macOS-liknande rundad ruta med mjuk blå gradient
+    # Background: macOS-style rounded square with a soft blue gradient
     bg = Image.new("RGBA", (S, S))
     top, bot = (92, 140, 255), (40, 70, 200)
     gd = ImageDraw.Draw(bg)
@@ -73,33 +73,33 @@ def main():
     canvas.alpha_composite(base_sh, (0, px(12)))
     canvas.paste(bg, (0, 0), mask)
 
-    # --- PDF-sidan (bak, vänster, lätt lutad) ---
+    # --- PDF page (back, left, slightly tilted) ---
     pdf = page(360, 460, 110, (229, 50, 45, 255), (255, 150, 140, 255))
     d = ImageDraw.Draw(pdf)
     d.text((px(160), px(215)), "PDF", font=font(112), fill="white", anchor="mm")
-    for i in range(3):  # textrader
+    for i in range(3):  # text lines
         y = px(300 + i * 42)
         d.rounded_rectangle([px(44), y, px(250 - i * 40), y + px(20)], radius=px(10),
                             fill=(246, 150, 146, 255))
     place(canvas, pdf, 140, 160, angle=8)
 
-    # --- Markdown-sidan (fram, höger) ---
+    # --- Markdown page (front, right) ---
     md = page(380, 480, 110, (255, 255, 255, 255), (205, 214, 232, 255))
     d = ImageDraw.Draw(md)
     for i in range(3):
         y = px(120 + i * 44)
         d.rounded_rectangle([px(44), y, px(300 - i * 60), y + px(18)], radius=px(9),
                             fill=(200, 208, 224, 255))
-    # Markdown-märket: mörk ruta med "M" och nedåtpil
+    # Markdown mark: dark box with "M" and down arrow
     bx0, by0, bx1, by1 = px(40), px(275), px(340), px(440)
     d.rounded_rectangle([bx0, by0, bx1, by1], radius=px(30), fill=(36, 41, 47, 255))
     d.text((px(135), px(358)), "M", font=font(120), fill="white", anchor="mm")
-    ax, aw = px(262), px(26)  # pil
+    ax, aw = px(262), px(26)  # arrow
     d.rectangle([ax - aw // 2, px(312), ax + aw // 2, px(370)], fill="white")
     d.polygon([(ax - px(48), px(360)), (ax + px(48), px(360)), (ax, px(410))], fill="white")
     place(canvas, md, 465, 380, angle=-4)
 
-    # --- Pil från PDF till Markdown ---
+    # --- Arrow from PDF to Markdown ---
     arrow = Image.new("RGBA", (S, S), (0, 0, 0, 0))
     ad = ImageDraw.Draw(arrow)
     cx, cy, R = px(520), px(330), px(78)
@@ -125,7 +125,7 @@ def main():
     subprocess.run(["iconutil", "-c", "icns", str(iconset), "-o", str(HERE / "AppIcon.icns")],
                    check=True)
     shutil.rmtree(iconset)
-    print("Klar:", HERE / "icon.png", HERE / "AppIcon.icns")
+    print("Done:", HERE / "icon.png", HERE / "AppIcon.icns")
 
 
 if __name__ == "__main__":

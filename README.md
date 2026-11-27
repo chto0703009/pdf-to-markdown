@@ -1,106 +1,106 @@
-<p align="center"><img src="icon/icon.png" width="160" alt="Ikon: PDF blir Markdown"></p>
+<p align="center"><img src="icon/icon.png" width="160" alt="Icon: a PDF turning into Markdown"></p>
 
-# PDF till Markdown
+# PDF to Markdown
 
-Gör om PDF-filer till Markdown (`.md`) så att de blir lätta att läsa för AI-verktyg som Claude, ChatGPT och liknande – och för dig själv.
+Convert PDF files to clean Markdown (`.md`) that is easy to read for AI tools such as Claude, ChatGPT and others – and for you.
 
-*Convert PDF files to clean, AI-friendly Markdown. Native macOS app for Apple Silicon and Intel.*
+A native macOS app for Apple Silicon and Intel.
 
-Skapad av **Christer Törnkvist**.
+Created by **Christer Törnkvist**.
 
-## Ladda ner
+## Download
 
-Hämta senaste versionen under [Releases](../../releases/latest):
+Get the latest version from [Releases](../../releases/latest):
 
-| Mac | Fil |
+| Mac | File |
 |---|---|
-| Apple Silicon (M1/M2/M3/M4…) | `PDF-till-Markdown-x.y.z-apple-silicon.dmg` |
-| Intel | `PDF-till-Markdown-x.y.z-intel.dmg` |
+| Apple Silicon (M1/M2/M3/M4…) | `PDF-to-Markdown-x.y.z-apple-silicon.dmg` |
+| Intel | `PDF-to-Markdown-x.y.z-intel.dmg` |
 
-Osäker? Välj  → *Om den här datorn*. Står det "Chip Apple M…" är det Apple Silicon, står det "Processor Intel…" är det Intel.
+Not sure? Choose  → *About This Mac*. If it says "Chip Apple M…" you have Apple Silicon; if it says "Processor Intel…" you have Intel.
 
-### Installera
+### Install
 
-1. Öppna DMG-filen och dra **PDF till Markdown** till **Program**.
-2. Första gången: högerklicka på appen och välj **Öppna** (appen är inte signerad av Apple, så macOS frågar en gång).
+1. Open the DMG and drag **PDF to Markdown** to **Applications**.
+2. The first time: right-click the app and choose **Open** (the app is not signed by Apple, so macOS asks once).
 
-## Använda
+## Usage
 
-1. Starta **PDF till Markdown**.
-2. Klicka **Välj PDF-filer …** och markera en eller flera PDF:er.
-3. Markdown-filen sparas i **samma mapp** som PDF:en, med samma namn men `.md`.
+1. Launch **PDF to Markdown**.
+2. Click **Choose PDF files …** and select one or more PDFs.
+3. The Markdown file is saved in the **same folder** as the PDF, with the same name but `.md`.
 
-## Vad du får
+## What you get
 
 ```markdown
 ---
-title: "Dokumentets titel"
-source: "dokument.pdf"
+title: "Document title"
+source: "document.pdf"
 pages: 37
-author: "Författare"
+author: "Author"
 converted: 2026-11-27
 ---
-<!-- Sida 1 -->
+<!-- Page 1 -->
 
-# Rubrik
-Text, **fetstil**, listor och | tabeller | behålls …
+# Heading
+Text, **bold**, lists and | tables | are kept …
 
-<!-- Sida 2 -->
+<!-- Page 2 -->
 …
 ```
 
-- **Metadata överst** (titel, källfil, sidantal, författare, datum).
-- **Sidmarkeringar** (`<!-- Sida N -->`) så att AI:n kan hänvisa till rätt sida.
-- **Struktur behålls**: rubriker, fetstil/kursiv, listor och tabeller.
-- **Inskannade PDF:er** läses med OCR automatiskt när PDF:en nästan saknar text (kräver [Tesseract](https://github.com/tesseract-ocr/tesseract), t.ex. `brew install tesseract`).
+- **Metadata at the top** (title, source file, page count, author, date).
+- **Page markers** (`<!-- Page N -->`) so the AI can refer to the right page.
+- **Structure is kept**: headings, bold/italic, lists and tables.
+- **Scanned PDFs** are read with OCR automatically when the PDF has almost no text (requires [Tesseract](https://github.com/tesseract-ocr/tesseract), e.g. `brew install tesseract`).
 
-### Markdown eller PDF till AI:n?
+### Markdown or PDF for the AI?
 
 | | Markdown | PDF |
 |---|---|---|
-| Kostnad (tokens) | Låg – ca 5–10× mindre | Hög – varje sida skickas även som bild |
-| Fungerar i alla AI-verktyg | Ja | Varierar |
-| Bilder och layout | Försvinner | Syns |
-| Sökbar och redigerbar | Ja | Nej |
+| Cost (tokens) | Low – roughly 5–10× less | High – every page is also sent as an image |
+| Works in every AI tool | Yes | Varies |
+| Images and layout | Lost | Visible |
+| Searchable and editable | Yes | No |
 
-Använd Markdown för text och resonemang; ta PDF:en när bilderna är viktiga.
+Use Markdown for text and reasoning; use the PDF when the images matter.
 
-## Kommandorad
+## Command line
 
 ```bash
-"/Applications/PDF till Markdown.app/Contents/MacOS/PDF till Markdown" fil1.pdf fil2.pdf
+"/Applications/PDF to Markdown.app/Contents/MacOS/PDF to Markdown" file1.pdf file2.pdf
 ```
 
-Eller från källkoden:
+Or from source:
 
 ```bash
 python3 -m venv .venv && .venv/bin/pip install -r requirements.txt
-.venv/bin/python pdf2md.py fil.pdf
+.venv/bin/python pdf2md.py file.pdf
 ```
 
-## Bygga själv
+## Building
 
-Kräver Python 3.13 från [python.org](https://www.python.org/downloads/macos/) (universal2) och Rosetta 2 för Intel-bygget.
+Requires Python 3.13 from [python.org](https://www.python.org/downloads/macos/) (universal2) and Rosetta 2 for the Intel build.
 
 ```bash
-./build.sh                 # bygger båda DMG-filerna i dist/
-python icon/make_icon.py   # ritar om appikonen (kräver Pillow)
-VERSION=1.1.0 ./build.sh   # med annat versionsnummer
+./build.sh                 # builds both DMGs into dist/
+python icon/make_icon.py   # redraws the app icon (requires Pillow)
+VERSION=1.2.0 ./build.sh   # with a different version number
 ```
 
-Intel-versionen använder PyMuPDF 1.28.2 eftersom nyare versioner saknar färdiga x86_64-paket.
+The version number, app name and author are read from `pdf2md.py`. The Intel build uses PyMuPDF 1.28.2 because newer versions have no prebuilt x86_64 wheels.
 
-## Byggd med
+## Built with
 
 - [PyMuPDF4LLM](https://github.com/pymupdf/pymupdf4llm) – PDF → Markdown
-- [PyInstaller](https://pyinstaller.org) – paketering till macOS-app
+- [PyInstaller](https://pyinstaller.org) – packaging as a macOS app
 
-## Sökord
+## Keywords
 
-#pdf #markdown #pdf-to-markdown #pdf2md #pdf-converter #macos #mac-app #apple-silicon #intel #dmg #ai #llm #rag #claude #chatgpt #ocr #pymupdf #pymupdf4llm #python #svenska
+#pdf #markdown #pdf-to-markdown #pdf2md #pdf-converter #macos #mac-app #apple-silicon #intel #dmg #ai #llm #rag #claude #chatgpt #ocr #pymupdf #pymupdf4llm #python #converter
 
-## Licens
+## License
 
 © 2026 Christer Törnkvist.
 
-PyMuPDF är licensierat under **AGPL-3.0**, och därför är även detta projekt AGPL-3.0. Se [LICENSE](LICENSE).
+PyMuPDF is licensed under **AGPL-3.0**, so this project is AGPL-3.0 as well. See [LICENSE](LICENSE).
