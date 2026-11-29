@@ -23,12 +23,18 @@ done
 build_arch() {
   local arch=$1 label=$2 req=$3
   local venv=".build/venv-$arch"
+  local tkdnd_platform=osx-arm64
+  [[ "$arch" != x86_64 ]] || tkdnd_platform=osx-x64
   echo "==> Building for $arch"
   if [[ ! -x "$venv/bin/python" ]]; then
     arch -$arch "$PY" -m venv "$venv"
     arch -$arch "$venv/bin/pip" install -q --upgrade pip
-    arch -$arch "$venv/bin/pip" install -q --only-binary=pymupdf -r "$req" pyinstaller
+    arch -$arch "$venv/bin/pip" install -q pyinstaller
   fi
+  arch -$arch "$venv/bin/pip" install -q --only-binary=pymupdf -r "$req"
+  local tkdnd_dir
+  tkdnd_dir=$(arch -$arch "$venv/bin/python" -c 'import pathlib, tkinterdnd2; print(pathlib.Path(tkinterdnd2.__file__).parent / "tkdnd")')
+  local tkdnd_dest="tkinterdnd2/tkdnd/$tkdnd_platform"
   rm -rf ".build/$arch"
   PATH="$TOOLS:$PATH" arch -$arch "$venv/bin/pyinstaller" --noconfirm --windowed \
     --name "$APP" \
@@ -36,6 +42,8 @@ build_arch() {
     --target-arch "$arch" \
     --icon "$PWD/icon/AppIcon.icns" \
     --add-data "$PWD/icon/icon.png:icon" \
+    --add-binary "$tkdnd_dir/$tkdnd_platform/*.dylib:$tkdnd_dest" \
+    --add-data "$tkdnd_dir/$tkdnd_platform/*.tcl:$tkdnd_dest" \
     --collect-all pymupdf4llm --collect-all pymupdf \
     --distpath ".build/$arch/dist" --workpath ".build/$arch/work" \
     --specpath ".build/$arch" \
@@ -46,6 +54,8 @@ build_arch() {
   /usr/libexec/PlistBuddy -c "Set :CFBundleShortVersionString $VERSION" "$plist"
   /usr/libexec/PlistBuddy -c "Delete :NSHumanReadableCopyright" "$plist" 2>/dev/null || true
   /usr/libexec/PlistBuddy -c "Add :NSHumanReadableCopyright string $COPYRIGHT" "$plist"
+  /usr/bin/plutil -insert CFBundleDocumentTypes -json \
+    '[{"CFBundleTypeName":"PDF document","CFBundleTypeRole":"Viewer","LSHandlerRank":"Alternate","LSItemContentTypes":["com.adobe.pdf"]}]' "$plist"
   # Re-sign (ad hoc) since Info.plist changed
   "$TOOLS/codesign" --force --deep --sign - ".build/$arch/dist/$APP.app"
 

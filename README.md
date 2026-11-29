@@ -17,7 +17,7 @@ Get the latest version from [Releases](../../releases/latest):
 | Apple Silicon (M1/M2/M3/M4…) | `PDF-to-Markdown-x.y.z-apple-silicon.dmg` |
 | Intel | `PDF-to-Markdown-x.y.z-intel.dmg` |
 
-Not sure? Choose  → *About This Mac*. If it says "Chip Apple M…" you have Apple Silicon; if it says "Processor Intel…" you have Intel.
+Not sure? Choose **Apple menu → About This Mac**. If it says "Chip Apple M…" you have Apple Silicon; if it says "Processor Intel…" you have Intel.
 
 ### Install
 
@@ -26,9 +26,12 @@ Not sure? Choose  → *About This Mac*. If it says "Chip Apple M…" you have Ap
 
 ## Usage
 
-1. Launch **PDF to Markdown**.
-2. Click **Choose PDF files …** and select one or more PDFs.
-3. The Markdown file is saved in the **same folder** as the PDF, with the same name but `.md`.
+1. Open **PDF to Markdown** from **Applications**.
+2. Leave **Save images, screenshots, and diagrams** checked to export detected figures as PNGs. Clear it for text-only output.
+3. Drop one or more PDFs into the app window or click **Choose PDF files …**. You can also drop PDFs onto the app icon in Finder.
+4. Look next to the source PDF for the Markdown file. For example, `Manual.pdf` produces `Manual.md` and, when figures are exported, a `Manual-images/` folder.
+
+Image links are relative to the Markdown file. Move or share the image folder alongside the Markdown file to keep the links working. If you upload only the Markdown file to an AI tool, attach the relevant PNGs or the PDF for questions about figures.
 
 ## What you get
 
@@ -51,19 +54,19 @@ Text, **bold**, lists and | tables | are kept …
 
 - **Metadata at the top** (title, source file, page count, author, date).
 - **Page markers** (`<!-- Page N -->`) so the AI can refer to the right page.
-- **Structure is kept**: headings, bold/italic, lists and tables.
+- **Screenshots and detected diagrams** are saved as PNGs and linked where they appear in the Markdown.
+- **Structure is kept**: headings, bold/italic, lists and tables. In recognized tables of contents, long dot leaders become a short separator, as in `Main Program Window — 15`.
 - **Scanned PDFs** are read with OCR automatically when the PDF has almost no text (requires [Tesseract](https://github.com/tesseract-ocr/tesseract), e.g. `brew install tesseract`).
 
 ### Markdown or PDF for the AI?
 
 | | Markdown | PDF |
 |---|---|---|
-| Cost (tokens) | Low – roughly 5–10× less | High – every page is also sent as an image |
-| Works in every AI tool | Yes | Varies |
-| Images and layout | Lost | Visible |
-| Searchable and editable | Yes | No |
+| Text input | Plain text with Markdown structure | PDF support depends on the tool |
+| Images and layout | Detected figures linked | Original page layout |
+| Searchable and editable | Yes | Text may be searchable |
 
-Use Markdown for text and reasoning; use the PDF when the images matter.
+Use Markdown for text and linked figures. Use the PDF when the original page layout matters.
 
 ## Command line
 
@@ -85,7 +88,6 @@ Requires Python 3.13 from [python.org](https://www.python.org/downloads/macos/) 
 ```bash
 ./build.sh                 # builds both DMGs into dist/
 python icon/make_icon.py   # redraws the app icon (requires Pillow)
-VERSION=1.2.0 ./build.sh   # with a different version number
 ```
 
 The version number, app name and author are read from `pdf2md.py`. The Intel build uses PyMuPDF 1.28.2 because newer versions have no prebuilt x86_64 wheels.
@@ -93,6 +95,7 @@ The version number, app name and author are read from `pdf2md.py`. The Intel bui
 ## Built with
 
 - [PyMuPDF4LLM](https://github.com/pymupdf/pymupdf4llm) – PDF → Markdown
+- [TkinterDnD2](https://github.com/Eliav2/tkinterdnd2) – drag and drop
 - [PyInstaller](https://pyinstaller.org) – packaging as a macOS app
 
 ## Keywords

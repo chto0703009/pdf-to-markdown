@@ -1,1 +1,2 @@
 pymupdf4llm>=0.2
+tkinterdnd2==0.7.0
